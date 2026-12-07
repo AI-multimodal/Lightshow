@@ -4,6 +4,7 @@ Basic tests for exciting.
 import re
 from pathlib import Path
 
+import pytest
 from pymatgen.core.structure import Structure
 from xml.etree import ElementTree
 
@@ -46,7 +47,11 @@ def test_default_parameters(mp_Structure_mp390: Structure, tmp_path: Path):
     ), "Expect structure tree to have 3 sub-elements"
     crystal_xml = structure_xml[0]
     assert crystal_xml.tag == "crystal", "First subtree is crystal"
-    assert crystal_xml.items() == [("scale", "1.8897543760313331")]
+    assert crystal_xml.keys() == ["scale"]
+    # Pymatgen derives this conversion from SciPy's CODATA constants.
+    assert float(crystal_xml.attrib["scale"]) == pytest.approx(
+        1.8897543760313331, rel=1e-8
+    )
 
     lattice_vectors = list(crystal_xml)
     assert len(lattice_vectors) == 3, "Always expect three lattice vectors"

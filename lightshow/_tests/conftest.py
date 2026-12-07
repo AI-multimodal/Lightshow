@@ -55,20 +55,16 @@ def database_from_file():
 
 @cache
 def _database_for_stress_test():
-    # print("✅✅✅✅ Pulled some data from the Materials Project ✅✅✅✅")
-    # print("✅✅✅✅ hopefully only once!!!                      ✅✅✅✅")
-    # trouble = ["mp-1104067", "mp-1103465", "mp-1196561", "mp-1191564",
-    # "mp-1208324", "mp-10734"]
-    # return Database.from_materials_project(material_ids=trouble)
-    # return Database.from_materials_project(material_ids=["mp-980945"])
-    db = Database.from_materials_project(chemsys=["Ti-*", "Mn-O-*"])
-    # db = Database.from_materials_project(material_ids=["mp-390"])
-    keys = sorted(list(db._structures.keys()))
-    random.seed(123)
-    keys = random.sample(keys, 100)
-    db._structures = {key: db._structures[key] for key in keys}
-    db._metadata = {key: db._metadata[key] for key in keys}
-    return db
+    # Materials Project accepts only one wildcard chemical system per search.
+    ti = Database.from_materials_project(chemsys="Ti-*")
+    mn_o = Database.from_materials_project(chemsys="Mn-O-*")
+    structures = {**ti.structures, **mn_o.structures}
+    metadata = {**ti.metadata, **mn_o.metadata}
+    keys = random.Random(123).sample(sorted(structures), 100)
+    return Database(
+        structures={key: structures[key] for key in keys},
+        metadata={key: metadata[key] for key in keys},
+    )
 
 
 @pytest.fixture

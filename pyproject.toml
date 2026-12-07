@@ -28,16 +28,17 @@ classifiers = [
     "Intended Audience :: Education",
     "Intended Audience :: Science/Research",
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
     "ase>=3.23.0",
     "monty>=2024.10.21",
-    "mp-api==0.41.2",
+    "mp-api==0.46.5",
     "numpy>=1.26.4",
-    "pydantic-core<=2.23.4",
-    "pydantic<=2.9.2",
-    "pymatgen>=2024.3.1",
+    "pydantic-core==2.41.1",
+    "pydantic==2.12",
+    "pymatgen>=2024.2.20",
     "tqdm>=4.67.0",
+    "emmet-core==0.87.1"
 ]
 
 [build-system]
